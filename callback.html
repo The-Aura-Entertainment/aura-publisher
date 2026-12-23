@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<title>Connect account | Aura Publisher</title>
+<p id="m">No authorization data. Return to the <a href="index.html">home page</a>.</p>
+<script>
+const q = new URLSearchParams(location.search), o = new URLSearchParams();
+for (const k of ["code", "state", "error"]) if (q.has(k)) o.set(k, q.get(k));
+history.replaceState(null, "", location.pathname);
+if (o.has("state")) {
+  const u = "http://localhost:3455/callback/?" + o, a = document.createElement("a");
+  a.href = u; a.textContent = "Continue to Aura Publisher";
+  document.getElementById("m").replaceChildren(a);
+  location.replace(u);
+}
+</script>
+</html>
